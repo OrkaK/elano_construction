@@ -4,6 +4,7 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/elano_construction/' : '/',
   plugins: [react()].filter(Boolean),
   assetsInclude: ['**/*.heic'],
   resolve: {
