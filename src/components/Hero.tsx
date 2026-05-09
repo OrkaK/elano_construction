@@ -22,7 +22,7 @@ const Hero = () => {
           <div className="max-w-[600px] w-full">
             {/* Badge */}
             <div className="inline-block border-l-[3px] border-primary pl-4 mb-8">
-              <span className="font-mono text-[10px] text-white uppercase tracking-[4px]">
+              <span className="font-mono text-[12px] text-white uppercase tracking-[4px]">
                 LOCAL NJ CONTRACTOR
               </span>
             </div>
