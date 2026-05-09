@@ -8,8 +8,8 @@ const Footer = () => {
           {/* Company Info */}
           <div className="p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-background/20">
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 bg-primary border-2 border-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-heading font-black text-2xl">E</span>
+              <div className="flex items-center justify-center">
+                <img src="/favicon.png" alt="Elano Construction Logo" className="w-14 h-14 object-contain brightness-0 invert" />
               </div>
               <div>
                 <h3 className="text-background font-heading font-black text-lg leading-none uppercase">

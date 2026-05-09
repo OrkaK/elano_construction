@@ -18,8 +18,8 @@ const Header = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-heading font-bold text-2xl">E</span>
+            <div className="flex items-center justify-center">
+              <img src="/favicon.png" alt="Elano Construction Logo" className="w-14 h-14 object-contain" />
             </div>
             <div>
               <h1 className="text-secondary-foreground font-heading font-black text-xl md:text-2xl uppercase tracking-tight leading-none">
