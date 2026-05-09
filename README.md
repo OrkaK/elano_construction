@@ -1,7 +1,7 @@
 
 ## Project info
 
-**URL**: https://Elano.Construction/projects/REPLACE_WITH_PROJECT_ID
+**URL**: https://Elano.Construction/projects/
 
 
 
