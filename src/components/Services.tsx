@@ -3,62 +3,82 @@ import { Building2, Home, HardHat, Wrench, Shield, Clock } from "lucide-react";
 const services = [
   {
     icon: Building2,
-    title: "Commercial Construction",
-    description: "Full-service commercial building from ground up, including offices, retail, and industrial facilities.",
+    id: "01",
+    title: "Commercial",
+    description: "Complete commercial construction, including office build-outs, retail spaces, and industrial facilities.",
   },
   {
     icon: Home,
-    title: "Residential Building",
-    description: "Custom homes and residential developments built to your exact specifications and highest standards.",
+    id: "02",
+    title: "Residential",
+    description: "New home construction, additions, and residential developments built to last.",
   },
   {
     icon: HardHat,
-    title: "Project Management",
-    description: "Expert oversight and coordination of all construction phases, ensuring on-time delivery.",
+    id: "03",
+    title: "Management",
+    description: "On-site management and coordination to keep your project on schedule and budget.",
   },
   {
     icon: Wrench,
+    id: "04",
     title: "Renovations",
-    description: "Transform existing spaces with our comprehensive renovation and remodeling services.",
+    description: "Full-scale renovations and remodeling for your home or business.",
   },
   {
     icon: Shield,
-    title: "Quality Assurance",
-    description: "Rigorous quality control processes to ensure every project meets our high standards.",
+    id: "05",
+    title: "Assurance",
+    description: "We stand behind our work with thorough inspections at every stage of the project.",
   },
   {
     icon: Clock,
-    title: "24/7 Support",
-    description: "Round-the-clock availability for project updates, emergencies, and client communication.",
+    id: "06",
+    title: "Support",
+    description: "We communicate clearly and are always available to answer your questions during the build.",
   },
 ];
 
 const Services = () => {
   return (
-    <section id="services" className="py-24 bg-background">
+    <section id="services" className="py-32 bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-primary font-semibold tracking-wider text-sm">WHAT WE OFFER</span>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mt-2 mb-4">
-            Our Services
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            From concept to completion, we provide comprehensive construction solutions 
-            tailored to meet your unique needs.
-          </p>
+        <div className="mb-16 flex items-start gap-4">
+          <div className="w-[3px] h-[40px] bg-primary flex-shrink-0 mt-2"></div>
+          <div>
+            <span className="text-foreground font-bold tracking-[1px] text-sm">
+              Our Capabilities
+            </span>
+            <h2 className="text-4xl md:text-6xl font-heading font-bold text-foreground mt-2 tracking-tight max-w-3xl">
+              Infrastructure & Operations
+            </h2>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <div
               key={index}
-              className="group p-8 bg-card border border-border rounded-sm hover:border-primary/50 hover:shadow-lg transition-all duration-300"
+              className="p-8 md:p-10 bg-background border border-border hover:-translate-y-[2px] transition-transform duration-300"
             >
-              <div className="w-14 h-14 bg-primary/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
-                <service.icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
+              <div className="flex justify-between items-start mb-12">
+                 <div className="w-12 h-12 flex items-center justify-center">
+                    <service.icon className="w-8 h-8 text-foreground" strokeWidth={1.5} />
+                 </div>
+                 <span className="font-mono text-xl font-bold text-border">
+                    {service.id}
+                 </span>
               </div>
-              <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+              
+              <div>
+                <h3 className="text-2xl font-heading font-bold text-foreground mb-3 tracking-tight">
+                  {service.title}
+                </h3>
+                
+                <p className="text-[#6b6b6b] font-sans text-[15px] leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

@@ -2,69 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 30 20% 97%;
-    --foreground: 220 20% 15%;
+    /* Established Local Business Variables */
+    --color-bg: #ffffff;
+    --color-hero-bg: #111111;
+    --color-text: #1a1a1a;
+    --color-accent: #d94e0f;
+    --color-secondary-text: #6b6b6b;
+    --color-border: #e0ddd8;
+    --color-muted-green: #a0b0a2;
+    
+    --radius: 0px; 
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 15%;
-
-    --primary: 25 95% 53%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 20%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 30 10% 92%;
-    --muted-foreground: 220 10% 45%;
-
-    --accent: 35 100% 50%;
-    --accent-foreground: 220 20% 15%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 25 95% 53%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Shadcn/UI mappings */
+    --background: var(--color-bg);
+    --foreground: var(--color-text);
+    --card: var(--color-bg);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-bg);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-accent);
+    --primary-foreground: #ffffff;
+    --secondary: var(--color-hero-bg);
+    --secondary-foreground: #ffffff;
+    --muted: var(--color-bg);
+    --muted-foreground: var(--color-secondary-text);
+    --accent: var(--color-accent);
+    --accent-foreground: #ffffff;
+    --destructive: var(--color-accent);
+    --destructive-foreground: #ffffff;
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-text);
+    --steel: var(--color-border);
   }
-}
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
-  }
-  
-  .hero-gradient {
-    background: linear-gradient(135deg, hsl(220 20% 15% / 0.9) 0%, hsl(220 15% 25% / 0.85) 100%);
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
+    border-radius: var(--radius) !important;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px var(--color-text);
+  }
+  
+  .brutal-shadow-hover {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .brutal-shadow-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px var(--color-text);
+  }
+
+  .text-gradient {
+    /* Removing the soft gradient, replacing with a solid stark color for compatibility */
+    @apply text-accent;
+  }
+  
+  .hero-gradient {
+    /* Strong monochrome overlay instead of soft blue/purple */
+    background: linear-gradient(135deg, rgba(17, 17, 17, 0.95) 0%, rgba(17, 17, 17, 0.8) 100%);
   }
 }
