@@ -2,20 +2,16 @@ import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
-// Dynamically import all images from the assets folder
 const images = import.meta.glob('@/assets/*.{jpg,jpeg,png,JPG,JPEG,PNG}', {
   eager: true,
   import: 'default'
 });
 
-// Sort images by path to ensure consistent order
 const sortedImages = Object.entries(images).sort((a, b) => a[0].localeCompare(b[0]));
 
-// 1. Separate files starting with digits to put them in the middle
 const digitFiles = sortedImages.filter(img => /^\d/.test(img[0].split('/').pop() || ''));
 let finalImages = sortedImages.filter(img => !/^\d/.test(img[0].split('/').pop() || ''));
 
-// 2. Extract the specific 4 files requested to be first
 const targetOrder = ['IMG_0099', 'IMG_0111', 'IMG_0116', 'IMG_0120'];
 const firstFour = [];
 
@@ -26,29 +22,22 @@ for (const id of targetOrder) {
   }
 }
 
-// 3. Put the digitFiles in the middle of the remaining images
 const middleIndex = Math.floor(finalImages.length / 2);
 finalImages.splice(middleIndex, 0, ...digitFiles);
 
-// 4. Prepend the targeted first four files
 finalImages = [...firstFour, ...finalImages];
 
-// Remove Project 6 as requested by the user
 finalImages.splice(5, 1);
 
-// Remove Project 10 and 11 as requested
 finalImages.splice(10, 1);
 finalImages.splice(9, 1);
 
-// Remove Project 24 as requested
 finalImages.splice(23, 1);
 
-// Swap Project 6 and Project 7 (indices 5 and 6)
 const temp = finalImages[5];
 finalImages[5] = finalImages[6];
 finalImages[6] = temp;
 
-// 5. Move requested files to Project 8 through 13 (indices 7 through 12)
 const specificPositionsOrder = [
   '1740179641175', 
   '1740179642010', 
@@ -66,13 +55,10 @@ for (const id of specificPositionsOrder) {
   }
 }
 
-// Insert them at index 7
 finalImages.splice(7, 0, ...specificPositionsFiles);
 
-// Remove Project 11 (the bathtub) as requested
 finalImages.splice(10, 1);
 
-// Move Project 20 and Project 21 (roof framing pictures) to be right in front of the shingling pictures
 const roofImages = finalImages.splice(19, 2);
 finalImages.splice(16, 0, ...roofImages);
 
