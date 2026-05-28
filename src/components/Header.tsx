@@ -14,8 +14,8 @@ const Header = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 bg-secondary transition-all ${isScrolled ? 'border-b border-white/10' : ''}`}>
-      <div className="container mx-auto px-6 py-4">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-secondary/80 backdrop-blur-md border-b border-white/10 shadow-lg py-3' : 'bg-secondary py-4'}`}>
+      <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="flex items-center justify-center">

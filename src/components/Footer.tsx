@@ -8,8 +8,8 @@ const Footer = () => {
           {/* Company Info */}
           <div className="p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-background/20">
             <div className="flex items-center gap-4 mb-8">
-              <div className="flex items-center justify-center">
-                <img src="/favicon.png" alt="Elano Construction Logo" className="w-14 h-14 object-contain brightness-0 invert" />
+              <div className="w-12 h-12 bg-primary border-2 border-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-heading font-black text-2xl">E</span>
               </div>
               <div>
                 <h3 className="text-background font-heading font-black text-lg leading-none uppercase">
@@ -18,15 +18,15 @@ const Footer = () => {
                 </h3>
               </div>
             </div>
-            <p className="text-background/70 font-sans text-sm leading-relaxed uppercase">
-              SERVING NEW JERSEY SINCE 2005.<br/>
-              RELIABLE COMMERCIAL AND RESIDENTIAL CONSTRUCTION.
+            <p className="text-background/70 font-mono text-sm leading-relaxed uppercase">
+              &gt; SERVING NEW JERSEY SINCE 2005.<br/>
+              &gt; RELIABLE COMMERCIAL AND RESIDENTIAL CONSTRUCTION.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="p-8 border-b-2 md:border-b-0 md:border-r-2 border-background/20">
-            <h4 className="text-background font-sans font-bold text-xs tracking-widest uppercase mb-8">Directory</h4>
+            <h4 className="text-background font-mono font-bold text-xs tracking-widest uppercase mb-8">Directory</h4>
             <ul className="space-y-4 font-heading font-bold text-lg uppercase">
               <li>
                 <a href="#projects" className="text-background hover:text-primary transition-colors">
@@ -53,8 +53,8 @@ const Footer = () => {
 
           {/* Services */}
           <div className="p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-background/20">
-            <h4 className="text-background font-sans font-bold text-xs tracking-widest uppercase mb-8">Capabilities</h4>
-            <ul className="space-y-4 font-sans text-sm text-background/70 uppercase">
+            <h4 className="text-background font-mono font-bold text-xs tracking-widest uppercase mb-8">Capabilities</h4>
+            <ul className="space-y-4 font-mono text-sm text-background/70 uppercase">
               <li>Commercial Construction</li>
               <li>Residential Building</li>
               <li>Project Management</li>
@@ -64,7 +64,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="p-8">
-            <h4 className="text-background font-sans font-bold text-xs tracking-widest uppercase mb-8">Comm Link</h4>
+            <h4 className="text-background font-mono font-bold text-xs tracking-widest uppercase mb-8">Comm Link</h4>
             <ul className="space-y-6">
               <li>
                 <a href="tel:+12012387523" className="group flex items-start gap-4">
@@ -72,7 +72,7 @@ const Footer = () => {
                      <Phone className="w-4 h-4 text-background" />
                   </div>
                   <div>
-                     <span className="block font-sans text-[10px] tracking-widest uppercase text-background/50 mb-1">Phone</span>
+                     <span className="block font-mono text-[10px] tracking-widest uppercase text-background/50 mb-1">Phone</span>
                      <span className="text-background font-heading font-bold text-lg group-hover:text-primary transition-colors">(201) 238-7523</span>
                   </div>
                 </a>
@@ -83,7 +83,7 @@ const Footer = () => {
                      <Mail className="w-4 h-4 text-background" />
                   </div>
                   <div>
-                     <span className="block font-sans text-[10px] tracking-widest uppercase text-background/50 mb-1">Email</span>
+                     <span className="block font-mono text-[10px] tracking-widest uppercase text-background/50 mb-1">Email</span>
                      <span className="text-background font-heading font-bold text-lg group-hover:text-primary transition-colors break-all">ceo@elanoconstruction.com</span>
                   </div>
                 </a>
@@ -92,7 +92,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 font-sans text-xs uppercase tracking-widest text-background/50">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 font-mono text-xs uppercase tracking-widest text-background/50">
           <p>
             © {new Date().getFullYear()} Elano Construction LLC. All rights reserved.
           </p>

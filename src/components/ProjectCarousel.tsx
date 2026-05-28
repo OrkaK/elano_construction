@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { Reveal } from "./ui/Reveal";
 
 const images = import.meta.glob('@/assets/*.{jpg,jpeg,png,JPG,JPEG,PNG}', {
   eager: true,
@@ -96,78 +97,82 @@ const ProjectCarousel = () => {
   }
 
   return (
-    <section id="projects" className="py-32 bg-background">
+    <section id="projects" className="py-32 bg-background overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 pb-4">
-          <div className="flex items-start gap-4">
-            <div className="w-[3px] h-[40px] bg-primary flex-shrink-0 mt-2"></div>
-            <div>
-              <span className="text-foreground font-bold tracking-[1px] text-sm">
-                Recent Work
-              </span>
-              <h2 className="text-4xl md:text-6xl font-heading font-bold text-foreground mt-2 tracking-tight">
-                Featured Log
-              </h2>
-              <p className="text-[#6b6b6b] font-sans text-[16px] mt-4 max-w-lg leading-relaxed">
-                Executed with precision. On time. On budget.
-              </p>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 pb-4">
+            <div className="flex items-start gap-4">
+              <div className="w-[3px] h-[40px] bg-primary flex-shrink-0 mt-2"></div>
+              <div>
+                <span className="text-foreground font-bold tracking-[1px] text-sm">
+                  Recent Work
+                </span>
+                <h2 className="text-4xl md:text-6xl font-heading font-bold text-foreground mt-2 tracking-tight">
+                  Featured Log
+                </h2>
+                <p className="text-[#6b6b6b] font-sans text-[16px] mt-4 max-w-lg leading-relaxed">
+                  Executed with precision. On time. On budget.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={scrollPrev}
+                className="w-12 h-12 bg-white border border-border rounded-[4px] flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="w-6 h-6 text-foreground" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="w-12 h-12 bg-primary border border-primary rounded-[4px] text-white flex items-center justify-center hover:bg-opacity-90 transition-colors shadow-sm"
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
             </div>
           </div>
+        </Reveal>
 
-          <div className="flex gap-3">
-            <button
-              onClick={scrollPrev}
-              className="w-12 h-12 bg-white border border-border rounded-[4px] flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft className="w-6 h-6 text-foreground" />
-            </button>
-            <button
-              onClick={scrollNext}
-              className="w-12 h-12 bg-primary border border-primary rounded-[4px] text-white flex items-center justify-center hover:bg-opacity-90 transition-colors shadow-sm"
-              aria-label="Next slide"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
-        </div>
-
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="flex-[0_0_100%] min-w-0 md:flex-[0_0_calc(50%-16px)] lg:flex-[0_0_calc(33.333%-22px)]"
-              >
-                <div className="group cursor-pointer">
-                  {/* Image Container */}
-                  <div className="relative overflow-hidden mb-6 rounded-[4px] shadow-sm flex items-center justify-center">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-auto h-auto max-w-full max-h-[450px] object-contain group-hover:scale-[1.02] transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    ) : null}
-                  </div>
-                  
-                  {/* Metadata Container */}
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="text-foreground font-heading font-bold text-2xl tracking-tight">
-                        {project.title}
-                      </h3>
+        <Reveal delay={200}>
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex gap-8">
+              {projects.map((project, index) => (
+                <div
+                  key={index}
+                  className="flex-[0_0_100%] min-w-0 md:flex-[0_0_calc(50%-16px)] lg:flex-[0_0_calc(33.333%-22px)]"
+                >
+                  <div className="group cursor-pointer">
+                    {/* Image Container */}
+                    <div className="relative overflow-hidden mb-6 rounded-[4px] shadow-sm flex items-center justify-center">
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-auto h-auto max-w-full max-h-[450px] object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                          loading="lazy"
+                        />
+                      ) : null}
                     </div>
-                    <div className="w-10 h-10 rounded-[4px] flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 group-hover:text-primary transition-colors text-border">
-                       <ArrowRight className="w-5 h-5" />
+                    
+                    {/* Metadata Container */}
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h3 className="text-foreground font-heading font-bold text-2xl tracking-tight">
+                          {project.title}
+                        </h3>
+                      </div>
+                      <div className="w-10 h-10 rounded-[4px] flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 group-hover:text-primary transition-colors text-border">
+                         <ArrowRight className="w-5 h-5" />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

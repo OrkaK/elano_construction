@@ -1,37 +1,46 @@
-import { Mail, Phone, RefreshCcw, X } from "lucide-react";
+import { Mail, Phone, MapPin, X } from "lucide-react";
 import { useState } from "react";
 
 const ContactCEO = () => {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(false);
 
   return (
     <section id="contact" className="py-32 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10 [perspective:2000px]">
-        
-        {/* Flip Inner */}
         <div 
-          className="relative w-full transition-transform duration-1000 [transform-style:preserve-3d]"
-          style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+          className={`relative transition-all duration-700 [transform-style:preserve-3d] ${isRevealed ? '[transform:rotateY(180deg)]' : ''}`}
         >
-          
-          {/* FRONT FACE */}
+          {/* Front Face: The "Need a Quote" button/card */}
           <div 
-            className={`absolute inset-0 w-full h-full [backface-visibility:hidden] bg-secondary flex flex-col items-center justify-center border-t-8 border-primary cursor-pointer group hover:bg-secondary/95 transition-colors z-20 shadow-sm ${isFlipped ? 'pointer-events-none' : 'pointer-events-auto'}`}
-            onClick={() => setIsFlipped(true)}
+            className={`absolute inset-0 w-full h-full [backface-visibility:hidden] ${isRevealed ? 'pointer-events-none' : ''}`}
           >
-            <h2 className="text-5xl md:text-8xl font-heading font-black text-white tracking-tighter mb-8 group-hover:scale-[1.02] transition-transform duration-500">
-              NEED A QUOTE?
-            </h2>
-            <div className="flex items-center gap-4 text-primary font-mono font-bold tracking-widest uppercase text-sm">
-              <span>Click to Reveal</span>
-              <RefreshCcw className="w-5 h-5 group-hover:animate-spin" />
+            <div 
+              onClick={() => setIsRevealed(true)}
+              className="w-full h-full border border-border bg-secondary flex flex-col items-center justify-center cursor-pointer hover:bg-secondary/95 transition-all duration-300 group shadow-sm"
+            >
+              <div className="w-[3px] h-[60px] bg-primary mb-8 transition-transform duration-300 group-hover:scale-y-125"></div>
+              <h2 className="text-5xl md:text-7xl font-heading font-bold text-white tracking-tight leading-[1] mb-10 transition-transform duration-300 group-hover:scale-105">
+                Need a Quote?
+              </h2>
+              <button className="bg-primary text-primary-foreground px-12 py-5 font-sans font-bold uppercase tracking-[0.2em] text-sm transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
+                Click to Reveal
+              </button>
             </div>
           </div>
 
-          {/* BACK FACE */}
-          <div className="w-full [backface-visibility:hidden] [transform:rotateY(180deg)] relative z-10">
+          {/* Back Face: The actual contact details */}
+          <div className="w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="grid lg:grid-cols-2 gap-0 border border-border bg-white shadow-sm relative">
               
+              {/* Close Button to flip back */}
+              <button 
+                onClick={() => setIsRevealed(false)}
+                className="absolute top-4 right-4 md:top-6 md:right-6 p-2 text-muted-foreground hover:text-primary transition-colors z-20 bg-white/80 backdrop-blur-sm rounded-full"
+                aria-label="Close quote details"
+              >
+                <X className="w-6 h-6" />
+              </button>
+
               {/* Left Column - Info */}
               <div className="p-8 md:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between">
                 <div>
@@ -88,7 +97,7 @@ const ContactCEO = () => {
                       <h4 className="text-xl font-bold font-heading text-foreground tracking-tight">Farag Kalds</h4>
                       <p className="text-[#6b6b6b] font-sans text-sm mt-1">CEO & Founder</p>
                       <p className="text-[#6b6b6b] font-sans text-[13px] mt-2">
-                         Over 20 Years of Commercial Experience
+                        Over 20 Years of Commercial Experience
                       </p>
                     </div>
                   </div>
@@ -96,18 +105,7 @@ const ContactCEO = () => {
               </div>
 
               {/* Right Column - Message */}
-              <div className="bg-secondary p-8 md:p-12 lg:p-16 flex items-center justify-center min-h-[400px] relative">
-                
-                {/* Flip Back Button */}
-                <button 
-                  onClick={() => setIsFlipped(false)}
-                  className="absolute top-6 right-6 w-10 h-10 bg-white/10 border border-white/20 flex items-center justify-center hover:bg-primary text-white transition-colors rounded-[4px]"
-                  aria-label="Flip back"
-                  title="Flip back"
-                >
-                   <X className="w-5 h-5" />
-                </button>
-
+              <div className="bg-secondary p-8 md:p-12 lg:p-16 flex items-center justify-center min-h-[400px]">
                 <div className="text-center">
                   <h3 className="text-2xl font-heading font-bold text-white mb-4">We're Ready to Build</h3>
                   <p className="text-[#a0b0a2] font-sans text-[16px] leading-relaxed max-w-sm mx-auto">
@@ -115,10 +113,8 @@ const ContactCEO = () => {
                   </p>
                 </div>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
     </section>
