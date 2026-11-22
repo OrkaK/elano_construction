@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 
 const images = import.meta.glob('@/assets/*.{jpg,jpeg,png,JPG,JPEG,PNG}', {
@@ -143,9 +143,9 @@ const ProjectCarousel = () => {
                   key={index}
                   className="flex-[0_0_100%] min-w-0 md:flex-[0_0_calc(50%-16px)] lg:flex-[0_0_calc(33.333%-22px)]"
                 >
-                  <div className="group cursor-pointer">
+                  <div className="group">
                     {/* Image Container */}
-                    <div className="relative overflow-hidden mb-6 rounded-[4px] shadow-sm flex items-center justify-center">
+                    <div className="relative overflow-hidden rounded-[4px] shadow-sm flex items-center justify-center">
                       {project.image ? (
                         <img
                           src={project.image}
@@ -154,18 +154,6 @@ const ProjectCarousel = () => {
                           loading="lazy"
                         />
                       ) : null}
-                    </div>
-                    
-                    {/* Metadata Container */}
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="text-foreground font-heading font-bold text-2xl tracking-tight">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <div className="w-10 h-10 rounded-[4px] flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 group-hover:text-primary transition-colors text-border">
-                         <ArrowRight className="w-5 h-5" />
-                      </div>
                     </div>
                   </div>
                 </div>
