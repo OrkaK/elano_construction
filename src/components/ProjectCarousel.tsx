@@ -67,7 +67,6 @@ const projects = finalImages.map(([path, image], index) => {
   return {
     id: `PROJ-${(index + 1).toString().padStart(3, '0')}`,
     image: image as string,
-    title: `Project ${index + 1}`,
   };
 });
 
@@ -149,7 +148,7 @@ const ProjectCarousel = () => {
                       {project.image ? (
                         <img
                           src={project.image}
-                          alt={project.title}
+                          alt="Elano Construction work sample"
                           className="w-auto h-auto max-w-full max-h-[450px] object-contain group-hover:scale-[1.02] transition-transform duration-500"
                           loading="lazy"
                         />
